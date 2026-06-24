@@ -1,0 +1,799 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Glow by Olohi | Premium Service Hub</title>
+    
+    <!-- Google Fonts & FontAwesome Icons -->
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+
+    <style>
+        /* --- Brand Color Palette ---
+           Primary: Deep Royal Purple (#4A154B)
+           Accent: Rose Gold / Warm Champagne (#E5A991 / #F3D2C1)
+        ----------------------------------- */
+        
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Poppins', sans-serif;
+            scroll-behavior: smooth;
+        }
+
+        body {
+            background-color: #FAF7FC;
+            color: #2D142C;
+            line-height: 1.6;
+        }
+
+        header {
+            background: #ffffff;
+            padding: 15px 5%;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            position: sticky;
+            top: 0;
+            z-index: 999;
+            box-shadow: 0 2px 15px rgba(74, 21, 75, 0.06);
+        }
+
+        .logo {
+            font-size: 24px;
+            font-weight: 600;
+            color: #4A154B;
+            letter-spacing: 0.5px;
+        }
+
+        .logo span {
+            color: #E5A991;
+        }
+
+        nav a {
+            margin-left: 20px;
+            text-decoration: none;
+            color: #634866;
+            font-weight: 500;
+            transition: color 0.3s;
+        }
+
+        nav a:hover {
+            color: #4A154B;
+        }
+
+        .hero {
+            background: linear-gradient(135deg, #3A0F3B 0%, #5D2E8C 100%);
+            color: white;
+            text-align: center;
+            padding: 90px 20px;
+        }
+
+        .hero h1 {
+            font-size: 38px;
+            margin-bottom: 15px;
+            font-weight: 600;
+        }
+
+        .hero h1 span {
+            color: #F3D2C1;
+        }
+
+        .hero p {
+            font-size: 16px;
+            margin-bottom: 30px;
+            color: #F3D2C1;
+            opacity: 0.9;
+        }
+
+        .btn {
+            background: #E5A991;
+            color: #3A0F3B;
+            padding: 12px 35px;
+            text-decoration: none;
+            border-radius: 25px;
+            font-weight: 600;
+            transition: transform 0.2s, background 0.3s;
+            display: inline-block;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.15);
+        }
+
+        .btn:hover {
+            background: #F3D2C1;
+            transform: translateY(-2px);
+        }
+
+        .services {
+            padding: 60px 5%;
+            text-align: center;
+        }
+
+        .services h2, .booking h2 {
+            margin-bottom: 10px;
+            font-size: 28px;
+            color: #3A0F3B;
+        }
+
+        .section-subtitle {
+            color: #8C728E;
+            margin-bottom: 40px;
+            font-size: 14px;
+        }
+
+        .services-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+            gap: 25px;
+        }
+
+        .service-card {
+            background: white;
+            padding: 35px 20px;
+            border-radius: 16px;
+            box-shadow: 0 5px 20px rgba(74, 21, 75, 0.04);
+            cursor: pointer;
+            border: 1px solid rgba(74, 21, 75, 0.05);
+            transition: all 0.3s ease;
+        }
+
+        .service-card:hover {
+            transform: translateY(-5px);
+            border-color: #E5A991;
+            box-shadow: 0 10px 25px rgba(74, 21, 75, 0.1);
+        }
+
+        .card-icon {
+            font-size: 40px;
+            color: #5D2E8C;
+            margin-bottom: 15px;
+        }
+
+        .service-card h3 {
+            margin-bottom: 10px;
+            color: #3A0F3B;
+        }
+
+        .view-catalog-text {
+            display: inline-block;
+            margin-top: 15px;
+            font-size: 12px;
+            color: #E5A991;
+            font-weight: 600;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+        }
+
+        /* Modals Structure */
+        .modal {
+            display: none;
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(45, 20, 44, 0.6);
+            backdrop-filter: blur(4px);
+            z-index: 10000;
+            justify-content: center;
+            align-items: center;
+            padding: 20px;
+        }
+
+        .modal-content {
+            background: white;
+            padding: 30px;
+            border-radius: 20px;
+            max-width: 500px;
+            width: 100%;
+            max-height: 85vh;
+            overflow-y: auto;
+            position: relative;
+        }
+
+        .close-modal {
+            position: absolute;
+            top: 15px;
+            right: 20px;
+            font-size: 24px;
+            cursor: pointer;
+            color: #8C728E;
+        }
+
+        .modal h3 {
+            color: #3A0F3B;
+            margin-bottom: 20px;
+            border-bottom: 2px solid #F3D2C1;
+            padding-bottom: 10px;
+        }
+
+        .catalog-item {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 12px 0;
+            border-bottom: 1px dashed #F1EBF5;
+        }
+
+        .catalog-item-info h4 {
+            font-size: 15px;
+            color: #2D142C;
+        }
+
+        .catalog-item-info p {
+            font-size: 12px;
+            color: #8C728E;
+        }
+
+        .price-tag {
+            color: #5D2E8C;
+            font-weight: 600;
+            font-size: 14px;
+            margin-right: 10px;
+        }
+
+        .book-this-btn {
+            background: #5D2E8C;
+            color: white;
+            border: none;
+            padding: 6px 14px;
+            border-radius: 15px;
+            font-size: 12px;
+            cursor: pointer;
+            font-weight: 500;
+        }
+
+        .book-this-btn:hover {
+            background: #4A154B;
+        }
+
+        /* Booking Form Styles */
+        .booking {
+            background: #ffffff;
+            padding: 50px 5%;
+            max-width: 650px;
+            margin: 40px auto;
+            border-radius: 20px;
+            box-shadow: 0 10px 30px rgba(74, 21, 75, 0.05);
+            border: 1px solid rgba(74, 21, 75, 0.03);
+        }
+
+        .form-row {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 15px;
+        }
+
+        .form-row-3 {
+            display: grid;
+            grid-template-columns: 1fr 1fr 1fr;
+            gap: 12px;
+        }
+
+        .input-group {
+            margin-bottom: 20px;
+            text-align: left;
+        }
+
+        .input-group label {
+            display: block;
+            font-size: 13px;
+            margin-bottom: 6px;
+            font-weight: 500;
+            color: #4A154B;
+        }
+
+        .input-group input, .input-group select, .input-group textarea {
+            width: 100%;
+            padding: 12px;
+            border: 1px solid #E1D6E2;
+            border-radius: 10px;
+            font-size: 14px;
+            outline: none;
+            background-color: #FCFAFD;
+            color: #2D142C;
+        }
+
+        .input-group input:focus, .input-group select:focus, .input-group textarea:focus {
+            border-color: #5D2E8C;
+            background-color: #fff;
+        }
+
+        .input-group textarea {
+            resize: none;
+            height: 90px;
+        }
+
+        /* Dynamic specification boxes */
+        .spec-box {
+            background: #FAF5FC;
+            padding: 18px;
+            border-radius: 12px;
+            border: 1px dashed #E5A991;
+            margin-bottom: 20px;
+            display: none;
+        }
+
+        .spec-box h4 {
+            font-size: 14px; 
+            margin-bottom: 12px; 
+            color: #4A154B;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+
+        .price-calculator-display {
+            background: #4A154B;
+            color: #F3D2C1;
+            padding: 12px;
+            border-radius: 10px;
+            text-align: center;
+            font-weight: 600;
+            margin-bottom: 20px;
+            font-size: 16px;
+        }
+
+        .radio-tile-group {
+            display: flex;
+            gap: 15px;
+        }
+
+        .radio-tile {
+            flex: 1;
+            position: relative;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            padding: 12px;
+            border: 2px solid #E1D6E2;
+            border-radius: 10px;
+            cursor: pointer;
+            font-size: 14px;
+            font-weight: 500;
+            color: #634866;
+        }
+
+        .radio-tile input {
+            position: absolute;
+            opacity: 0;
+        }
+
+        .radio-tile.active {
+            border-color: #5D2E8C;
+            background: #FAF3FC;
+            color: #4A154B;
+        }
+
+        .btn-submit {
+            width: 100%;
+            background: #4A154B;
+            color: white;
+            border: none;
+            padding: 15px;
+            font-size: 16px;
+            font-weight: 600;
+            border-radius: 10px;
+            cursor: pointer;
+            box-shadow: 0 4px 15px rgba(74, 21, 75, 0.2);
+        }
+
+        .btn-submit:hover {
+            background: #3A0F3B;
+        }
+
+        @media (max-width: 600px) {
+            .hero h1 { font-size: 28px; }
+            .form-row, .form-row-3 { grid-template-columns: 1fr; gap: 0; }
+        }
+    </style>
+</head>
+<body>
+
+    <!-- Top Navbar -->
+    <header>
+        <div class="logo">Glow by<span> Olohi</span></div>
+        <nav>
+            <a href="#services">Services</a>
+            <a href="#booking">Book or Order</a>
+        </nav>
+    </header>
+
+    <!-- Hero Display Banner -->
+    <section class="hero">
+        <h1>Glow by <span>Olohi</span></h1>
+        <p>Premium Tailoring, Hair Artistry, Laundry & Luxury Extension Bundles.</p>
+        <a href="#services" class="btn">Explore Extensions & Services</a>
+    </section>
+
+    <!-- Service Selection Deck -->
+    <section id="services" class="services">
+        <h2>Our Offerings & Catalogue</h2>
+        <p class="section-subtitle">Click to preview custom pricing and order luxury hair extensions directly.</p>
+        
+        <div class="services-grid">
+            <!-- Extensions Store -->
+            <div class="service-card" onclick="openCatalog('extensionModal')">
+                <i class="fa-solid fa-bag-shopping card-icon" style="color:#E5A991;"></i>
+                <h3>Extension Store</h3>
+                <p>Buy premium hair extensions, bundle packages, and fronts starting from ₦5,000.</p>
+                <span class="view-catalog-text">Shop Store <i class="fa-solid fa-arrow-right"></i></span>
+            </div>
+            <!-- Hairdressing -->
+            <div class="service-card" onclick="openCatalog('hairdressingModal')">
+                <i class="fa-solid fa-wand-magic-sparkles card-icon"></i>
+                <h3>Hairdressing</h3>
+                <p>Knotless weaves, lace installs, wig grooming, and custom braided designs.</p>
+                <span class="view-catalog-text">View Styles <i class="fa-solid fa-arrow-right"></i></span>
+            </div>
+            <!-- Barbing -->
+            <div class="service-card" onclick="openCatalog('barbingModal')">
+                <i class="fa-solid fa-chair card-icon"></i>
+                <h3>Barbing / Haircut</h3>
+                <p>Crisp low fades, contour trimming, line-ups, and luxury clean shaves.</p>
+                <span class="view-catalog-text">View Prices <i class="fa-solid fa-arrow-right"></i></span>
+            </div>
+            <!-- Tailoring & Laundry -->
+            <div class="service-card" onclick="openCatalog('tailoringModal')">
+                <i class="fa-solid fa-scissors card-icon"></i>
+                <h3>Tailoring & Laundry</h3>
+                <p>Bespoke native stitching, custom adjustments, and delicate clothing dry cleaning.</p>
+                <span class="view-catalog-text">View Options <i class="fa-solid fa-arrow-right"></i></span>
+            </div>
+        </div>
+    </section>
+
+    <!-- POPUP CATALOG MODALS -->
+    <!-- Hair Extensions Store Catalog -->
+    <div id="extensionModal" class="modal" onclick="closeOutside(event, 'extensionModal')">
+        <div class="modal-content">
+            <span class="close-modal" onclick="closeCatalog('extensionModal')">&times;</span>
+            <h3>Hair Extensions Store</h3>
+            <div class="catalog-item">
+                <div class="catalog-item-info"><h4>Basic Synthetic Bundles</h4><p>Value length starter packs</p></div>
+                <div><span class="price-tag">₦5,000</span><button class="book-this-btn" onclick="selectServiceItem('Extensions Bundle (₦5k)')">Order</button></div>
+            </div>
+            <div class="catalog-item">
+                <div class="catalog-item-info"><h4>Premium Blend Closures</h4><p>High grade heat-resistant fiber</p></div>
+                <div><span class="price-tag">₦12,000</span><button class="book-this-btn" onclick="selectServiceItem('Premium Closures')">Order</button></div>
+            </div>
+            <div class="catalog-item">
+                <div class="catalog-item-info"><h4>Luxury Human Hair Weave</h4><p>100% untouched raw extension</p></div>
+                <div><span class="price-tag">₦45,000+</span><button class="book-this-btn" onclick="selectServiceItem('Luxury Human Hair')">Order</button></div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Hairdressing Catalogue -->
+    <div id="hairdressingModal" class="modal" onclick="closeOutside(event, 'hairdressingModal')">
+        <div class="modal-content">
+            <span class="close-modal" onclick="closeCatalog('hairdressingModal')">&times;</span>
+            <h3>Hair Styles & Pricing</h3>
+            <div class="catalog-item">
+                <div class="catalog-item-info"><h4>Standard Cornrows / Lines</h4><p>Simple neat braids</p></div>
+                <div><span class="price-tag">₦4,000</span><button class="book-this-btn" onclick="selectServiceItem('Hairdressing')">Select</button></div>
+            </div>
+            <div class="catalog-item">
+                <div class="catalog-item-info"><h4>Knotless Braids (Standard)</h4><p>Medium sizing trending layout</p></div>
+                <div><span class="price-tag">₦10,000</span><button class="book-this-btn" onclick="selectServiceItem('Hairdressing')">Select</button></div>
+            </div>
+            <div class="catalog-item">
+                <div class="catalog-item-info"><h4>Custom Wig Customization</h4><p>Custom styling layout requested</p></div>
+                <div><span class="price-tag">Variable</span><button class="book-this-btn" onclick="selectServiceItem('Custom Hair Design')">Customize</button></div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Barbing Catalogue -->
+    <div id="barbingModal" class="modal" onclick="closeOutside(event, 'barbingModal')">
+        <div class="modal-content">
+            <span class="close-modal" onclick="closeCatalog('barbingModal')">&times;</span>
+            <h3>Barbing & Haircuts</h3>
+            <div class="catalog-item">
+                <div class="catalog-item-info"><h4>Classic Clean Haircut</h4><p>Normal routine trim</p></div>
+                <div><span class="price-tag">₦2,500</span><button class="book-this-btn" onclick="selectServiceItem('Haircut')">Select</button></div>
+            </div>
+            <div class="catalog-item">
+                <div class="catalog-item-info"><h4>Signature Fade + Beard Trim</h4><p>Full executive cut & oil treatment</p></div>
+                <div><span class="price-tag">₦4,000</span><button class="book-this-btn" onclick="selectServiceItem('Haircut')">Select</button></div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Tailoring & Laundry Catalogue -->
+    <div id="tailoringModal" class="modal" onclick="closeOutside(event, 'tailoringModal')">
+        <div class="modal-content">
+            <span class="close-modal" onclick="closeCatalog('tailoringModal')">&times;</span>
+            <h3>Tailoring & Laundry Tiers</h3>
+            <div class="catalog-item">
+                <div class="catalog-item-info"><h4>Native Attire Sewing</h4><p>Per complete design set</p></div>
+                <div><span class="price-tag">₦15,000</span><button class="book-this-btn" onclick="selectServiceItem('Tailoring')">Select</button></div>
+            </div>
+            <div class="catalog-item">
+                <div class="catalog-item-info"><h4>Premium Laundry Batch</h4><p>Per box processing & steam press</p></div>
+                <div><span class="price-tag">₦6,000</span><button class="book-this-btn" onclick="selectServiceItem('Laundry')">Select</button></div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Centralized Booking Engine -->
+    <section id="booking" class="booking">
+        <h2>Place Order / Book Appointment</h2>
+        <form id="bookingForm">
+            <div class="form-row-3">
+                <div class="input-group">
+                    <label for="customerName">Full Name</label>
+                    <input type="text" id="customerName" required placeholder="Your name">
+                </div>
+                <div class="input-group">
+                    <label for="customerPhone">Phone Number</label>
+                    <input type="tel" id="customerPhone" required placeholder="Phone number">
+                </div>
+                <div class="input-group">
+                    <label for="customerGender">Gender</label>
+                    <select id="customerGender" required>
+                        <option value="">-- Select --</option>
+                        <option value="Female">Female</option>
+                        <option value="Male">Male</option>
+                        <option value="Other">Prefer not to say</option>
+                    </select>
+                </div>
+            </div>
+
+            <div class="form-row">
+                <div class="input-group">
+                    <label for="serviceType">Select Request Type</label>
+                    <select id="serviceType" required onchange="handleDynamicInputs()">
+                        <option value="">-- Choose Option --</option>
+                        <option value="Extensions Bundle (₦5k)">Extensions Store (From ₦5k)</option>
+                        <option value="Premium Closures">Premium Closures Store</option>
+                        <option value="Luxury Human Hair">Luxury Human Hair Store</option>
+                        <option value="Hairdressing">Standard Hairdressing</option>
+                        <option value="Custom Hair Design">Custom Hair Styling & Crafting</option>
+                        <option value="Haircut">Barbing / Haircut</option>
+                        <option value="Tailoring">Bespoke Tailoring</option>
+                        <option value="Laundry">Premium Laundry</option>
+                    </select>
+                </div>
+                <div class="input-group">
+                    <label for="bookingDate">Date & Time Needed</label>
+                    <input type="datetime-local" id="bookingDate" required>
+                </div>
+            </div>
+
+            <!-- DYNAMIC DEDICATED CUSTOM HAIR SELECTION BOX -->
+            <div id="customHairBox" class="spec-box">
+                <h4><i class="fa-solid fa-sliders"></i> Hair Specifications & Customizer</h4>
+                <div class="form-row">
+                    <div class="input-group">
+                        <label for="hairTexture">Your Natural Hair Type</label>
+                        <select id="hairTexture">
+                            <option value="4C / Coily">4C (Coily/Kinky)</option>
+                            <option value="4A-4B / Curly">4A - 4B (Curly)</option>
+                            <option value="Relaxed / Straight">Relaxed / Straightened</option>
+                            <option value="Locks / Locs">Dreadlocks Base</option>
+                        </select>
+                    </div>
+                    <div class="input-group">
+                        <label for="hairLength">Extension Length Preference</label>
+                        <select id="hairLength" onchange="calculateCustomPrice()">
+                            <option value="Short">Short / Classic Style (Base Fee)</option>
+                            <option value="Medium">Medium Length (+ ₦3,000)</option>
+                            <option value="Long">Extra Long Length (+ ₦7,000)</option>
+                        </select>
+                    </div>
+                </div>
+                <div class="input-group">
+                    <label for="hairDensity">Hair Density / Volume Preference</label>
+                    <select id="hairDensity" onchange="calculateCustomPrice()">
+                        <option value="Standard">Standard Natural Density</option>
+                        <option value="Extra">Thick Volume / Multi-Layer (+ ₦4,500)</option>
+                    </select>
+                </div>
+                <div class="price-calculator-display" id="priceDisplay">
+                    Estimated Price: ₦10,000
+                </div>
+            </div>
+
+            <!-- DYNAMIC TAILORING BODY TYPE SELECTION BOX -->
+            <div id="tailorBox" class="spec-box">
+                <h4><i class="fa-solid fa-ruler-combined"></i> Tailoring Measurements & Body Profile</h4>
+                <div class="form-row">
+                    <div class="input-group">
+                        <label for="bodyBuild">General Body Build</label>
+                        <select id="bodyBuild">
+                            <option value="Slim / Petite">Slim / Petite Build</option>
+                            <option value="Average / Athletic">Average / Athletic Build</option>
+                            <option value="Plus-Size / Curvy">Plus-Size / Curvy Build</option>
+                        </select>
+                    </div>
+                    <div class="input-group">
+                        <label for="measurementStatus">Do you have your measurements?</label>
+                        <select id="measurementStatus">
+                            <option value="No - Measure me at shop">No, measure me at the hub</option>
+                            <option value="Yes - I will provide notes">Yes, I will write them in inquiry box</option>
+                            <option value="Copy an old outfit">Copy a sample outfit I will bring</option>
+                        </select>
+                    </div>
+                </div>
+            </div>
+
+            <div class="input-group">
+                <label>Fulfillment Choice</label>
+                <div class="radio-tile-group">
+                    <div class="radio-tile active" id="tileShop" onclick="setServiceMethod('Shop')">
+                        <input type="radio" name="fulfillment" value="Shop" checked>
+                        <i class="fa-solid fa-shop"></i> Walk-in / Shop Pickup
+                    </div>
+                    <div class="radio-tile" id="tileHome" onclick="setServiceMethod('Home')">
+                        <input type="radio" name="fulfillment" value="Home">
+                        <i class="fa-solid fa-house-chimney-user"></i> Home Service / Delivery
+                    </div>
+                </div>
+            </div>
+
+            <div class="input-group">
+                <label for="locationArea">Your Location Area Hub</label>
+                <select id="locationArea" required>
+                    <option value="">-- Select Closest Hub --</option>
+                    <option value="Main Campus Zone">Main Campus Zone</option>
+                    <option value="Town Center Area">Town Center Area</option>
+                    <option value="Satellite Extension">Satellite Extension Area</option>
+                    <option value="Custom Out-of-bounds Delivery">Custom Out-of-bounds Location</option>
+                </select>
+            </div>
+
+            <!-- CUSTOMER INQUIRY FIELD FOR SERVICE PROVIDERS -->
+            <div class="input-group">
+                <label for="providerInquiry">Inquiry or Specific Instructions for Service Providers</label>
+                <textarea id="providerInquiry" placeholder="Ask questions or leave design/styling specs for your service provider here..."></textarea>
+            </div>
+
+            <button type="submit" class="btn-submit">Submit Order Request</button>
+        </form>
+    </section>
+
+    <!-- Script Controllers -->
+    <script>
+        let currentMethod = "Shop";
+
+        function openCatalog(modalId) {
+            document.getElementById(modalId).style.display = 'flex';
+        }
+
+        function closeCatalog(modalId) {
+            document.getElementById(modalId).style.display = 'none';
+        }
+
+        function closeOutside(event, modalId) {
+            if (event.target.id === modalId) {
+                closeCatalog(modalId);
+            }
+        }
+
+        function selectServiceItem(serviceVal) {
+            document.querySelectorAll('.modal').forEach(m => m.style.display = 'none');
+            document.getElementById('serviceType').value = serviceVal;
+            handleDynamicInputs();
+            document.getElementById('booking').scrollIntoView({ behavior: 'smooth' });
+        }
+
+        function setServiceMethod(method) {
+            currentMethod = method;
+            if (method === 'Shop') {
+                document.getElementById('tileShop').classList.add('active');
+                document.getElementById('tileHome').classList.remove('active');
+            } else {
+                document.getElementById('tileHome').classList.add('active');
+                document.getElementById('tileShop').classList.remove('active');
+            }
+        }
+
+        // Toggles forms dynamically based on category
+        function handleDynamicInputs() {
+            const selectVal = document.getElementById('serviceType').value;
+            const customHairBox = document.getElementById('customHairBox');
+            const tailorBox = document.getElementById('tailorBox');
+
+            // Reset visibilities
+            customHairBox.style.display = 'none';
+            tailorBox.style.display = 'none';
+
+            if (selectVal === 'Custom Hair Design' || selectVal === 'Hairdressing') {
+                customHairBox.style.display = 'block';
+                calculateCustomPrice();
+            } else if (selectVal === 'Tailoring') {
+                tailorBox.style.display = 'block';
+            }
+        }
+
+        // Live calculation engine
+        function calculateCustomPrice() {
+            let basePrice = document.getElementById('serviceType').value === 'Custom Hair Design' ? 12000 : 10000;
+            const lengthVal = document.getElementById('hairLength').value;
+            const densityVal = document.getElementById('hairDensity').value;
+
+            if (lengthVal === 'Medium') basePrice += 3000;
+            if (lengthVal === 'Long') basePrice += 7000;
+            if (densityVal === 'Extra') basePrice += 4500;
+
+            document.getElementById('priceDisplay').innerText = "Estimated Price: ₦" + basePrice.toLocaleString();
+        }
+    </script>
+
+    <!-- Backend Setup Operations -->
+    <script type="module">
+        import { initializeApp } from "https://www.gstatic.com/firebasejs/10.8.0/firebase-app.js";
+        import { getFirestore, collection, addDoc } from "https://www.gstatic.com/firebasejs/10.8.0/firebase-firestore.js";
+
+        const firebaseConfig = {
+            apiKey: "YOUR_API_KEY",
+            authDomain: "YOUR_PROJECT_ID.firebaseapp.com",
+            projectId: "YOUR_PROJECT_ID",
+            storageBucket: "YOUR_PROJECT_ID.appspot.com",
+            messagingSenderId: "YOUR_SENDER_ID",
+            appId: "YOUR_APP_ID"
+        };
+
+        const app = initializeApp(firebaseConfig);
+        const db = getFirestore(app);
+
+        document.getElementById('bookingForm').addEventListener('submit', async (e) => {
+            e.preventDefault();
+
+            const name = document.getElementById('customerName').value;
+            const phone = document.getElementById('customerPhone').value;
+            const gender = document.getElementById('customerGender').value;
+            const service = document.getElementById('serviceType').value;
+            const date = document.getElementById('bookingDate').value;
+            const location = document.getElementById('locationArea').value;
+            const inquiry = document.getElementById('providerInquiry').value;
+            
+            // Collect hair details if applicable
+            const isHair = (service === 'Custom Hair Design' || service === 'Hairdressing');
+            const hairTexture = isHair ? document.getElementById('hairTexture').value : 'N/A';
+            const hairLength = isHair ? document.getElementById('hairLength').value : 'N/A';
+            const hairDensity = isHair ? document.getElementById('hairDensity').value : 'N/A';
+
+            // Collect tailor metrics if applicable
+            const isTailor = (service === 'Tailoring');
+            const bodyBuild = isTailor ? document.getElementById('bodyBuild').value : 'N/A';
+            const measurementPlan = isTailor ? document.getElementById('measurementStatus').value : 'N/A';
+
+            try {
+                const docRef = await addDoc(collection(db, "bookings"), {
+                    customerName: name,
+                    customerPhone: phone,
+                    customerGender: gender,
+                    serviceType: service,
+                    bookingDate: date,
+                    fulfillmentMethod: currentMethod,
+                    preferredLocation: location,
+                    providerInquiryText: inquiry,
+                    hairProfile: {
+                        texture: hairTexture,
+                        length: hairLength,
+                        density: hairDensity
+                    },
+                    tailoringProfile: {
+                        build: bodyBuild,
+                        measurementStatus: measurementPlan
+                    },
+                    status: "Pending",
+                    createdAt: new Date().toISOString()
+                });
+                
+                alert("Request Sent to Glow by Olohi Database! Code: " + docRef.id);
+                document.getElementById('bookingForm').reset();
+                document.querySelectorAll('.spec-box').forEach(box => box.style.display = 'none');
+                setServiceMethod('Shop');
+            } catch (error) {
+                console.error(error);
+                alert("Submission failed. Ensure backend keys are set inside the script tag.");
+            }
+        });
+    </script>
+</body>
+</html>
